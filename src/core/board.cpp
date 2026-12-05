@@ -1,4 +1,4 @@
-#include "board.hpp"
+#include "../../include/core/board.hpp"
 
 namespace Minesweeper{
     Board::Board(const int i_w, const int i_h) : w(i_w), h(i_h){}
