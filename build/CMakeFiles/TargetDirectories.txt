@@ -1,3 +1,0 @@
-/home/Fxaetzsd/project/Minesweeper/build/CMakeFiles/Minesweeper.dir
-/home/Fxaetzsd/project/Minesweeper/build/CMakeFiles/edit_cache.dir
-/home/Fxaetzsd/project/Minesweeper/build/CMakeFiles/rebuild_cache.dir
