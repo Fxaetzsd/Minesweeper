@@ -1,13 +1,12 @@
 cmake_minimum_required(VERSION 3.15)
-
 project(Minesweeper LANGUAGES CXX)
-
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
 
 set(SRC_LIST
     src/main.cpp
     src/core/board.cpp
     src/core/pos.cpp
+    src/render/renderer.cpp
 )
 
 include_directories(include)
