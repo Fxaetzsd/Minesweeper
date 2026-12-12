@@ -11,4 +11,12 @@ set(SRC_LIST
 
 include_directories(include)
 
+find_package(SDL3 REQUIRED)
+find_package(SDL3_image REQUIRED)
+
 add_executable(Minesweeper ${SRC_LIST})
+
+target_link_libraries(Minesweeper PRIVATE
+    SDL3::SDL3
+    SDL3_image::SDL3_image
+)

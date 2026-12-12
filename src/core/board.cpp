@@ -33,7 +33,7 @@ namespace Minesweeper{
         for (const auto& n : mine_pos){
             vvak[n.y][n.x] = 9;
             for (const auto& j : get_around_pos(n)){
-                if (is_out_of_range(j) || vvak[j.y][j.x] == 9)
+                if (vvak[j.y][j.x] == 9)
                     continue;
                 vvak[j.y][j.x]++;
             }
@@ -41,8 +41,48 @@ namespace Minesweeper{
     }
     std::vector<Pos> Board::get_around_pos(const Pos& i_p) const{
         std::vector<Pos> res;
-        for (auto n : direction)
+        for (auto n : direction){
+            if (is_out_of_range(i_p))
+                continue;
             res.push_back(std::move(i_p + n));
+        }
         return res;
+    }
+    void Board::unfold(Pos i_p){
+        std::vector<Pos> works;
+        works.push_back(std::move(i_p));
+        for (auto n : works){
+            switch(vvcs[n.y][n.x]){
+                case cell_state::CLOSE:{
+                    if (vvak[n.y][n.x] == 0){
+                        std::vector<Pos> v;
+                        for (auto j : get_around_pos(i_p)){
+                            if (vvcs[j.y][j.y] == cell_state::CLOSE)
+                                v.push_back(std::move(j));
+                        }
+                        works.insert(works.end(), std::make_move_iterator(v.begin()), std::make_move_iterator(v.end()));
+                    }
+                    vvcs[n.y][n.x] = cell_state::OPEN;
+                    break;
+                }
+                case cell_state::OPEN:{
+                    int count = 0;
+                    std::vector<Pos> v;
+                    for (auto j : get_around_pos(n)){
+                        if (vvcs[j.y][j.x] == cell_state::FLAG)
+                            count++;
+                        else if (vvcs[j.y][j.x] == cell_state::CLOSE)
+                            v.push_back(std::move(j));
+                        if (count == vvak[n.y][n.x])
+                            break;
+                    }
+                    if (count >= vvak[n.y][n.x])
+                        works.insert(works.end(), std::make_move_iterator(v.begin()), std::make_move_iterator(v.end()));
+                    break;
+                }
+                default:
+                    break;
+            }
+        }
     }
 }

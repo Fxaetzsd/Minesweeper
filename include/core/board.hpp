@@ -35,5 +35,6 @@ namespace Minesweeper{
         bool is_out_of_range(const Pos& i_p) const;
         void rand_board(void);
         std::vector<Pos> get_around_pos(const Pos& i_p) const;
+        void unfold(Pos i_p);
     };
 }
