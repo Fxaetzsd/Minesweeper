@@ -1,20 +1,20 @@
-#include <iostream>
-
-#include "../include/core/board.hpp"
-#include "../include/core/pos.hpp"
+#include "game.hpp"
 
 using namespace Minesweeper;
 
-void view_vv(const std::vector<std::vector<int>>& vv){
-    for (const auto& r : vv){
-        for (const int c : r)
-            std::cout << c << ' ';
-        std::cout << '\n';
-    }
+SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]){
+    scc(SDL_Init(SDL_INIT_VIDEO));
+    auto* game = new Game(INIT_W, INIT_H, INIT_MINE_NUM);
+    *appstate = game;
+    return SDL_APP_CONTINUE;
 }
+SDL_AppResult SDL_AppEvent(void* appstate, SDL_Event* event){
 
-int main(void){
-    Board b(9, 9, 10);
-    view_vv(b.get_vvak());
-    return 0;
+}
+SDL_AppResult SDL_AppIterate(void* appstate){
+
+}
+void SDL_AppQuit(void* appstate, SDL_AppResult result){
+    auto* game = static_cast<Game*>(appstate);
+    
 }

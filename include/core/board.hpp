@@ -9,7 +9,6 @@
 namespace Minesweeper{
     enum cell_state {OPEN, CLOSE, FLAG};
 
-    inline std::random_device rd;
     inline std::vector<Pos> direction{
         Pos(-1, -1), Pos(0, -1), Pos(1, -1),
         Pos(-1, 0), Pos(1, 0),
@@ -27,7 +26,8 @@ namespace Minesweeper{
         std::vector<Pos> mine_pos;
         
         public:
-        Board(const int i_w, const int i_h, const int i_mine_num, const int i_seed = rd());
+        Board(void) = default;
+        Board(const int i_w, const int i_h, const int i_mine_num, const int i_seed);
         int get_w(void) const;
         int get_h(void) const;
         std::vector<std::vector<int>> get_vvak(void) const;

@@ -7,6 +7,7 @@ set(SRC_LIST
     src/core/board.cpp
     src/core/pos.cpp
     src/render/renderer.cpp
+    src/game.cpp
 )
 
 include_directories(include)
