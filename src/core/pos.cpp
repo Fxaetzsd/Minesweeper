@@ -1,4 +1,3 @@
-// #include "../../include/core/pos.hpp"
 #include "core/pos.hpp"
 
 namespace Minesweeper{

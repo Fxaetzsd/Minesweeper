@@ -15,6 +15,9 @@ namespace Minesweeper{
     std::vector<std::vector<int>> Board::get_vvak(void) const{
         return vvak;
     }
+    std::vector<std::vector<cell_state>> Board::get_vvcs(void) const{
+        return vvcs;
+    }
     void Board::modify_vvcs(const Pos& i_p, const cell_state i_cs){
         vvcs[i_p.y][i_p.x] = i_cs;
     }
@@ -42,7 +45,7 @@ namespace Minesweeper{
     std::vector<Pos> Board::get_around_pos(const Pos& i_p) const{
         std::vector<Pos> res;
         for (auto n : direction){
-            if (is_out_of_range(i_p))
+            if (is_out_of_range(i_p + n))
                 continue;
             res.push_back(std::move(i_p + n));
         }

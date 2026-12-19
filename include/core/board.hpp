@@ -31,6 +31,7 @@ namespace Minesweeper{
         int get_w(void) const;
         int get_h(void) const;
         std::vector<std::vector<int>> get_vvak(void) const;
+        std::vector<std::vector<cell_state>> get_vvcs(void) const;
         void modify_vvcs(const Pos& i_p, const cell_state i_cs);
         bool is_out_of_range(const Pos& i_p) const;
         void rand_board(void);

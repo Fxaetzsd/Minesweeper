@@ -1,16 +1,20 @@
 #include "render/renderer.hpp"
 
 namespace Minesweeper{
+    Pos pos_convert(const float x, const float y){
+        return Pos((static_cast<int>(x) - GB) / G, (static_cast<int>(y) - 2 * GB - GM) / G);
+    }
+    Pos pos_convert(const int x, const int y){
+        return Pos((x + GB) * G, (y + 2 * GB + GM) * G);
+    }
+    int real_w(const int i_w){
+        return i_w * G + 2 * GB + GM;
+    }
+    int real_h(const int i_h){
+        return i_h * G + 3 * GB + GM;
+    }
+
     Renderer::Renderer(Board i_b, SDL_Window* i_sdlw, SDL_Renderer* i_sdlr) : b(i_b), sdlw(i_sdlw), sdlr(i_sdlr) {}
-    Pos Renderer::pos_convert(const float x, const float y) const{
-        Pos res((static_cast<int>(x) - GB) / G, (static_cast<int>(y) - 2 * GB - GM) / G);
-        if (b.is_out_of_range(res))
-            return Pos(-1, -1);
-        return res;
-    }
-    Pos Renderer::pos_convert(const int x, const int y) const{
-        return Pos((x + GB) * G, (y + 2 * GB + GM) * G); 
-    }
     void Renderer::draw_cell(const Pos& i_p, const int n) const{
         std::string path = "../img/";
         switch(n){
@@ -57,7 +61,7 @@ namespace Minesweeper{
             path += "fail.qoi";
             break;
             case 14:
-            path += "going.qoi";
+            path += "continue.qoi";
             break;
             default:
             break;
@@ -73,8 +77,6 @@ namespace Minesweeper{
         SDL_DestroyTexture(texture);
     }
     void Renderer::draw_menu(void) const{
-        // SDL_Color o; // original color
-        // scc(SDL_GetRenderDrawColor(sdlr, &o.r, &o.g, &o.b, &o.a));
         scc(SDL_SetRenderDrawColor(sdlr, BK.r, BK.g, BK.b, BK.a));
         SDL_FRect rect = {
             static_cast<float>(GB),
