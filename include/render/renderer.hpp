@@ -9,15 +9,15 @@
 
 namespace Minesweeper{
     inline constexpr int G = 30; // gap for single cell
-    inline constexpr int GM = 15; // gap for menu
+    inline constexpr int GM = 35; // gap for menu
     inline constexpr int GB = 5; // gap for border
-    inline constexpr SDL_Color B = {10, 10, 10}; // color for border
+    inline constexpr SDL_Color MENU = {190, 190, 190}; // color for menu
     inline constexpr SDL_Color BK = {245, 245, 245}; // color for background
 
     inline bool error = false;
 
-    inline void scc(int code){
-        if (code < 0){
+    inline void scc(bool code){
+        if (!code){
             SDL_Log("SDL ERROR: %s", SDL_GetError());
             error = true;
         }

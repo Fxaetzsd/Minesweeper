@@ -21,7 +21,7 @@ inline constexpr int INIT_H = 9;
 inline constexpr int INIT_MINE_NUM = 10;
 
 inline const std::string PROJECT = "Minesweeper";
-inline const std::string VERSION = "0.0.2";
+inline const std::string VERSION = "0.0.3";
 
 
 using Appstate = struct{
@@ -34,7 +34,7 @@ using Appstate = struct{
     game_state gs;
     bool first; // the first time after init
     SDL_Texture* dr; // dirty rect
-    std::vector<SDL_FPoint> drs;
+    std::vector<Pos> drs;
     Board b;
     Renderer r;
 };
@@ -59,6 +59,7 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]){
     a->drs = {};
     a->b = Board(a->w, a->h, a->mine_num, a->seed);
     a->r = Renderer(a->b, sdlw, sdlr);
+    scc(SDL_SetWindowResizable(a->sdlw, false));
     
     *appstate = a;
     
@@ -68,6 +69,12 @@ SDL_AppResult SDL_AppEvent(void* appstate, SDL_Event* event){
     auto* a = static_cast<Appstate*>(appstate);
     if (event->type == SDL_EVENT_QUIT){
         return SDL_APP_SUCCESS;
+    }
+    else if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN){
+        auto p = pos_convert(event->button.x, event->button.y);
+        if (a->b.is_out_of_range(p))
+            return SDL_APP_CONTINUE;
+        a->drs = a->b.unfold(std::move(p));
     }
 
     return SDL_APP_CONTINUE;
@@ -79,18 +86,17 @@ SDL_AppResult SDL_AppIterate(void* appstate){
         a->dr = scp(SDL_CreateTexture(a->sdlr, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, real_w(a->w), real_h(a->h)));
         if (error) return SDL_APP_FAILURE;
         a->first = false;
-        return SDL_APP_CONTINUE;
     }
     SDL_SetRenderTarget(a->sdlr, a->dr);
     for (auto p : a->drs){
         auto np = pos_convert(p.x, p.y);
-        switch(a->b.get_vvcs()[np.y][np.x]){
+        switch(a->b.get_vvcs()[p.y][p.x]){
             case cell_state::FLAG:{
                 a->r.draw_cell(np, 11);
                 break;
             }
             case cell_state::OPEN:{
-                a->r.draw_cell(np, a->b.get_vvak()[np.y][np.x]);
+                a->r.draw_cell(np, a->b.get_vvak()[p.y][p.x]);
                 break;
             }
             default:

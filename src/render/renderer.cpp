@@ -2,13 +2,13 @@
 
 namespace Minesweeper{
     Pos pos_convert(const float x, const float y){
-        return Pos((static_cast<int>(x) - GB) / G, (static_cast<int>(y) - 2 * GB - GM) / G);
+        return Pos(static_cast<int>(x - 2 * GB) / G, static_cast<int>(y - 3 * GB - GM) / G);
     }
     Pos pos_convert(const int x, const int y){
-        return Pos((x + GB) * G, (y + 2 * GB + GM) * G);
+        return Pos(x * G + GB, y * G + 2 * GB + GM);
     }
     int real_w(const int i_w){
-        return i_w * G + 2 * GB + GM;
+        return i_w * G + 2 * GB;
     }
     int real_h(const int i_h){
         return i_h * G + 3 * GB + GM;
@@ -77,24 +77,24 @@ namespace Minesweeper{
         SDL_DestroyTexture(texture);
     }
     void Renderer::draw_menu(void) const{
-        scc(SDL_SetRenderDrawColor(sdlr, BK.r, BK.g, BK.b, BK.a));
+        scc(SDL_SetRenderDrawColor(sdlr, MENU.r, MENU.g, MENU.b, MENU.a));
         SDL_FRect rect = {
             static_cast<float>(GB),
             static_cast<float>(GB),
             static_cast<float>(b.get_w() * G),
             static_cast<float>(GM),
         };
-        scc(SDL_RenderRect(sdlr, &rect));
+        scc(SDL_RenderFillRect(sdlr, &rect));
     }
     void Renderer::draw_init_state(void) const{
-        scc(SDL_SetRenderDrawColor(sdlr, B.r, B.g, B.b, B.a));
+        scc(SDL_SetRenderDrawColor(sdlr, BK.r, BK.g, BK.b, BK.a));
         scc(SDL_RenderClear(sdlr));
         draw_menu();
         int w = b.get_w();
         int h = b.get_h();
         for (int y = 0; y < h; y++){
             for (int x = 0; x < w; x++){
-                draw_cell(pos_convert(x, y), 0);
+                draw_cell(pos_convert(x, y), 10);
             }
         }
     }

@@ -51,7 +51,7 @@ namespace Minesweeper{
         }
         return res;
     }
-    void Board::unfold(Pos i_p){
+    std::vector<Pos> Board::unfold(Pos i_p){
         std::vector<Pos> works;
         works.push_back(std::move(i_p));
         for (auto n : works){
@@ -87,5 +87,6 @@ namespace Minesweeper{
                     break;
             }
         }
+        return works;
     }
 }
